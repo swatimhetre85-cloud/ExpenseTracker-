@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ExpenseTracker{% endblock %}
+{% block content %}
+
+<style>
+.greeting{
+  margin:8px 0 6px;
+  font-weight:500;
+}
+
+.divider-horizontal{
+  height:1px;
+  width:320px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+  margin-bottom:22px;
+}
+
+/* ================= SUMMARY CARDS ================= */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;                 /* ❌ unchanged */
+  border-radius:18px;
+  border:1px solid var(--border);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+}
+
+.card small{
+  color:var(--text-muted);
+  font-size:13px;
+}
+
+.card h2{
+  margin:8px 0;
+  font-weight:500;
+  letter-spacing:.3px;
+}
+
+.card span{
+  color:var(--accent);
+  font-size:13px;
+}
+
+/* ================= CHARTS ================= */
+.charts-section{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.chart-card{
+  background:var(--card);
+  padding:20px;               /* ❌ unchanged */
+  border-radius:18px;
+  border:1px solid var(--border);
+}
+
+.chart-card h4{
+  font-weight:500;
+  margin-bottom:12px;
+}
+
+/* DONUT */
+.donut-wrapper{
+  width:260px;
+  height:260px;
+  margin:auto;
+}
+
+/* BAR */
+.bar-wrapper{
+  height:280px;
+}
+
+/* LEGEND */
+.legend{
+  margin-top:14px;
+  font-size:13px;
+  color:var(--text-muted);
+}
+
+.legend div{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:6px;
+}
+
+/* Colors stay calm */
+.green{background:#0b3d2e}
+.light-green{background:#1f7a4f}
+.teal{background:#3daaa4}
+.mint{background:#7fd1ae}
+.gray{background:#999}
+</style>
+
+
+<h2 class="greeting">
+  Hello, Good Day! <span style="color:var(--accent)">{{ user_name }}</span>
+</h2>
+<div class="divider-horizontal"></div>
+
+<div class="cards">
+  <div class="card"><small>Total Income</small><h2>₹7,800</h2><span>+1.78%</span></div>
+  <div class="card"><small>Total Expenses</small><h2>₹4,200</h2><span>-2.1%</span></div>
+  <div class="card"><small>Total Savings</small><h2>₹3,600</h2><span>+12.4%</span></div>
+  <div class="card"><small>Total Investment</small><h2>₹3,750</h2><span>+66.9%</span></div>
+</div>
+
+<div class="charts-section">
+
+  <div class="chart-card">
+    <h4>Statistic</h4>
+    <div class="donut-wrapper">
+      <canvas id="expenseDonut"></canvas>
+    </div>
+
+    <div class="legend">
+      <div><span><span class="dot green"></span>Housing</span><span>₹1,800</span></div>
+      <div><span><span class="dot light-green"></span>Food</span><span>₹900</span></div>
+      <div><span><span class="dot teal"></span>Education</span><span>₹270</span></div>
+      <div><span><span class="dot mint"></span>Healthcare</span><span>₹360</span></div>
+      <div><span><span class="dot gray"></span>Entertainment</span><span>₹270</span></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h4>Income vs Expenses</h4>
+    <div class="bar-wrapper">
+      <canvas id="incomeExpenseBar"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+new Chart(expenseDonut,{
+  type:'doughnut',
+  data:{datasets:[{data:[1800,900,270,360,270],
+  backgroundColor:['#0b3d2e','#1f7a4f','#3daaa4','#7fd1ae','#999'],borderWidth:0}]},
+  options:{cutout:'70%',plugins:{legend:{display:false}}}
+});
+
+new Chart(incomeExpenseBar,{
+  type:'bar',
+  data:{
+    labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],
+    datasets:[
+      {label:'Income',data:[4200,3800,4500,5200,4800,5100,5600,5400,5900],
+       backgroundColor:'#0b3d2e',borderRadius:8},
+      {label:'Expenses',data:[3000,3200,3400,3900,4100,3800,3600,3900,3700],
+       backgroundColor:'#7fd1ae',borderRadius:8}
+    ]
+  },
+  options:{
+    maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#aaa'}}},
+    scales:{
+      x:{ticks:{color:'#aaa'},grid:{display:false}},
+      y:{ticks:{color:'#aaa'},grid:{color:'rgba(255,255,255,.05)'}}
+    }
+  }
+});
+</script>
+
+{% endblock %}

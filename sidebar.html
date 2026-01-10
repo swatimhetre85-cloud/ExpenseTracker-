@@ -1,0 +1,154 @@
+<aside class="sidebar">
+
+<style>
+.sidebar{
+  width:260px;
+  background:var(--sidebar);
+  color:var(--text);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  padding-top:20px; 
+}
+
+.logo-vertical{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  margin-bottom:12px;
+}
+
+.logo-vertical img{
+  width:44px;
+}
+
+.logo-vertical span{
+  font-size:15.5px;
+  font-weight:500;
+  color:var(--text);
+  letter-spacing:.3px;
+}
+
+.sidebar-divider{
+  height:1px;
+  margin:12px 0;
+  background:linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,.18),
+    rgba(31,169,113,.45),
+    rgba(255,255,255,.18),
+    transparent
+  );
+}
+
+.menu{
+  flex:1;
+  width:100%;
+  margin-top:14px; 
+}
+
+.menu a{
+  padding:12px 16px;
+  color: var(--text-muted);  /* ✅ dynamic based on theme */
+  text-decoration:none;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  border-radius:10px;
+  transition:.2s;
+  font-size:14.5px;
+}
+
+.menu a:hover{
+  background:var(--hover);
+  opacity:1;
+}
+
+.menu a.active{
+  color: var(--accent);
+  background: rgba(31,169,113,.12);
+}
+
+.sidebar-bottom{
+  padding-top:10px;
+  padding-bottom:6px;
+  text-align:center;
+}
+
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#1fa971,#128f5f);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#000;
+  font-weight:600;
+  margin:0 auto 6px;
+  box-shadow:0 0 14px rgba(31,169,113,.45);
+}
+
+.profile-name{
+  font-size:13px;
+  color:var(--text);
+}
+
+.card,
+.stat-card,
+.box,
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+</style>
+
+<div class="logo-vertical">
+  <img src="/static/images/new_logo.png" alt="Logo">
+  <span>ExpenseTracker</span>
+</div>
+
+<div class="sidebar-divider"></div>
+
+<nav class="menu">
+  <a href="{{ url_for('dashboard') }}" class="{% if active_page=='dashboard' %}active{% endif %}">
+    <i class="fa-solid fa-grid"></i> Dashboard
+  </a>
+
+  <a href="{{ url_for('budget') }}" class="{% if active_page=='budget' %}active{% endif %}">
+    💰 Budget Planning
+  </a>
+
+  <a href="{{ url_for('expenses') }}" class="{% if active_page=='expenses' %}active{% endif %}">
+    <i class="fa-solid fa-wallet"></i> Expenses
+  </a>
+
+  <a href="{{ url_for('savings') }}" class="{% if active_page=='savings' %}active{% endif %}">
+    <i class="fa-solid fa-piggy-bank"></i> Savings
+  </a>
+
+  <a href="{{ url_for('reports') }}" class="{% if active_page=='reports' %}active{% endif %}">
+    <i class="fa-solid fa-file"></i> Reports
+  </a>
+
+  <a href="{{ url_for('settings') }}" class="{% if active_page=='settings' %}active{% endif %}">
+    <i class="fa-solid fa-gear"></i> Settings
+  </a>
+</nav>
+
+<div class="sidebar-divider"></div>
+
+<div class="sidebar-bottom">
+  <div class="avatar">
+    {{ session.get('user_name','U')[0] }}
+  </div>
+  <div class="profile-name">
+    {{ session.get('user_name','User') }}
+  </div>
+</div>
+
+</aside>

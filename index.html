@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ExpenseTracker | Smart Expense Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar shadow-sm">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='images/new_logo.png') }}" height="40" class="me-2">
+      ExpenseTracker
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <!-- Center menu -->
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+      </ul>
+
+      <!-- Right side -->
+      <ul class="navbar-nav align-items-center">
+
+        {% if logged_in %}
+          <!-- Profile -->
+          <li class="nav-item me-2">
+            <a href="{{ url_for('dashboard') }}" class="profile-wrapper">
+              <div class="profile-circle"
+     style="--avatar-color: {{ avatar_color }};">
+  {{ avatar_letter }}
+</div>
+
+            </a>
+          </li>
+
+          <!-- Logout -->
+          <li class="nav-item">
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">
+              Logout
+            </a>
+          </li>
+
+        {% else %}
+          <!-- Login / Signup -->
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="modal" data-bs-target="#loginModal">
+              Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary px-4 ms-2" data-bs-toggle="modal" data-bs-target="#signupModal">
+              Sign Up
+            </a>
+          </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<!-- ================= HERO ================= -->
+<section id="home" class="section hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="badge bg-primary-subtle text-primary mb-3">Smart Finance Tool</span>
+                <h1 class="mt-3">Track Your Expenses <br><span class="text-primary">Effortlessly</span></h1>
+                <p class="mt-3 mb-4">
+                    Control your income, manage budgets, and analyze reports — all in one simple, secure platform.
+                </p>
+                <button class="btn btn-primary btn-lg px-5" data-bs-toggle="modal" data-bs-target="#getStartedModal">
+                    Get Started Free
+                </button>
+                
+                <!-- <button class="btn gradient-btn" data-bs-toggle="modal" data-bs-target="#getStartedModal">
+  Get Started Free
+</button> -->
+
+
+            </div>
+
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                <img src="{{ url_for('static', filename='images/Ex_illu.png') }}" class="img-fluid hero-img">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="section features">
+  <div class="container text-center">
+    <h2 class="section-title">Key Features</h2>
+    <p class="section-subtitle">Everything you need to manage finances</p>
+
+    <div class="row mt-5">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <img src="{{ url_for('static', filename='images/expense.png') }}" class="feature-img" >
+          <h5>Expense Tracking</h5>
+          <p>Log and categorize your expenses easily.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <img src="{{ url_for('static', filename='images/income.png') }}" class="feature-img">
+          <h5>Income Management</h5>
+          <p>Track all income sources in one place.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <img src="{{ url_for('static', filename='images/budget.png') }}" class="feature-img">
+          <h5>Budget Planning</h5>
+          <p>Set budgets and avoid overspending.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+    <div class="container text-center">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">
+            Powerful tools designed for your financial success
+        </p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                 <img src="{{ url_for('static', filename='images/ex.png') }}" class="feature-img" height="90" weight="90">
+                <h4>Expense Tracking</h4>
+                <p>Detailed tracking of your daily expenses to help you understand your spending patterns.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="{{ url_for('static', filename='images/income.png') }}" class="feature-img" height="90" weight="90">
+                <h4>Income Management</h4>
+                <p>Manage and track all your income sources in one convenient place.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="{{ url_for('static', filename='images/budget.png') }}" class="feature-img" height="90" weight="90">
+                <h4>Budget Planning</h4>
+                <p>Create and manage budgets to help you save money and reach your financial goals.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="{{ url_for('static', filename='images/ra.png') }}" class="feature-img" height="90" weight="90">
+                <h4>Reports & Analytics</h4>
+                <p>Generate detailed reports and analytics to gain insights into your financial health.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= ABOUT US ================= -->
+
+<section class="about-us" id="about">
+  <div class="container">
+    <div class="about-wrapper">
+
+      <!-- LEFT SIDE -->
+    
+      <div class="about-right">
+        <h2>About Our Team</h2>
+        <p>
+          We are <strong>NP²Y final year students</strong> developing this project as part 
+          of our final year academic work. ExpenseTracer represents our combined effort 
+          to apply real-world technologies and solve practical financial problems.
+        </p>
+        <p>
+          This project focuses on simplicity, usability, and effective financial 
+          management while helping us strengthen our skills in web development, 
+          teamwork, and problem-solving.
+        </p>
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+
+      <div class="about-left">
+        <img src="{{ url_for('static', filename='images/new_logo.png') }}" class="feature-img">
+        <h3>ExpenseTracker </h3>
+        <h6>- developed by NP²Y</h6>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="section pricing">
+  <div class="container text-center">
+    <h2 class="section-title">Pricing</h2>
+
+    <div class="pricing-container mx-auto mt-4">
+      <h3 class="pricing-title">Simple & Affordable Pricing</h3>
+
+      <p class="pricing-desc">
+        Start tracking your expenses for free! Our basic features are completely free to use.
+        Premium features will be available soon with flexible pricing options.
+      </p>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <h5 class="free-plan">Free Plan</h5>
+          <p class="pricing-text">
+            Basic expense tracking, categories, and reports
+          </p>
+        </div>
+
+        <div class="col-md-6">
+          <h5 class="premium-plan">Premium Plan</h5>
+          <p class="pricing-text">
+            Coming Soon - Advanced features and unlimited usage
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-buttons mt-4">
+        <button class="btn btn-primary px-4 me-2">Start Free</button>
+        <button class="btn btn-outline-primary px-4">Get Notified</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <p class="mb-1 fw-semibold">ExpenseTracker</p>
+        <p class="mb-0">© 2025 ExpenseTracker. All rights reserved.</p>
+        <p class="mb-0">developed by team NP²Y.</p>
+        
+    </div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<!-- Login model -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold">Login to ExpenseTracker</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+               <form method="POST" action="{{ url_for('index') }}">
+  <label class="form-label">Email address</label>
+  <input
+    type="email"
+    name="email"
+    class="form-control mb-3"
+    placeholder="Email"
+    required
+  >
+
+  <label class="form-label">Password</label>
+  <input
+    type="password"
+    name="password"
+    class="form-control mb-4"
+    placeholder="Password"
+    required
+  >
+
+  <button type="submit" class="btn w-100 gradient-login-btn">
+    Login
+  </button>
+</form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sign up model -->
+<div class="modal fade" id="signupModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold">Sign Up for ExpenseTracker</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form method="POST" action="/signup">
+
+  <label class="form-label">Full Name</label>
+  <input
+    type="text"
+    name="name"
+    class="form-control mb-3"
+    placeholder="Full Name"
+    required
+  >
+
+  <label class="form-label">Email address</label>
+  <input
+    type="email"
+    name="email"
+    class="form-control mb-3"
+    placeholder="Email address"
+    required
+  >
+
+  <label class="form-label">Password</label>
+  <input
+    type="password"
+    name="password"
+    class="form-control mb-3"
+    placeholder="Password"
+    required
+  >
+
+  <label class="form-label">Confirm Password</label>
+  <input
+    type="password"
+    name="confirm_password"
+    class="form-control mb-4"
+    placeholder="Confirm Password"
+    required
+  >
+
+  <button type="submit" class="btn w-100 gradient-signup-btn">
+    Sign Up
+  </button>
+
+</form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Get Started Modal -->
+<div class="modal fade" id="getStartedModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-semibold">
+          Get Started with ExpenseTracker
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="text-muted mb-3">
+          Welcome! Let's get you started with tracking your expenses.
+        </p>
+<form method="POST" action="/get-started">
+  <label class="form-label fw-medium">Email address</label>
+  <input
+    type="email"
+    name="email"
+    class="form-control mb-4"
+    placeholder="Enter your email to get started"
+    required
+  >
+
+  <button type="submit" class="btn w-100 start-btn">
+    Start Tracking
+  </button>
+</form>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

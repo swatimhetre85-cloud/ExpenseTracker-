@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<h2>Reports</h2>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px">
+
+  <div class="card">Total Expenses<br><h2>₹4,200</h2></div>
+  <div class="card">Highest<br><h2>Food</h2></div>
+  <div class="card">Savings<br><h2 style="color:var(--accent)">₹3,800</h2></div>
+
+</div>
+{% endblock %}

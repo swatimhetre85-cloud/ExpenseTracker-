@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New ExpenseTracker Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONS & FONTS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --bg:#0b0b0b;
+  --card:#121212;
+  --accent:#1fa971;
+  --text:#e6e6e6;
+  --muted:#9a9a9a;
+  --border:rgba(31,169,113,.35);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== LAYOUT ===== */
+.wrapper{
+  display:flex;
+  height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:260px;
+  padding:24px 20px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* LOGO */
+.logo-vertical{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  margin-bottom:24px;
+}
+
+.logo-vertical img{width:44px}
+.logo-vertical span{font-size:18px;font-weight:500}
+
+/* MENU */
+.menu{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.menu a{
+  padding:14px 20px;
+  color:#cfcfcf;
+  text-decoration:none;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  border-radius:12px;
+  margin-bottom:6px;
+}
+
+.menu a.active{
+  color:var(--accent);
+  background:rgba(31,169,113,.15);
+}
+
+/* PROFILE */
+.profile{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#1fa971,#7fd1ae);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  color:#000;
+}
+
+.profile-name{
+  font-size:14px;
+}
+
+/* ===== VERTICAL DIVIDER (IMPORTANT) ===== */
+.vertical-divider{
+  width:1px;
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    rgba(31,169,113,.4),
+    transparent
+  );
+  margin:24px 18px;
+}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:32px;
+  overflow-y:auto;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.header-icons{
+  display:flex;
+  gap:18px;
+  font-size:18px;
+}
+
+/* GREETING */
+.greeting{
+  margin:24px 0 10px;
+}
+
+.divider-horizontal{
+  height:1px;
+  width:320px;
+  background:linear-gradient(to right,var(--border),transparent);
+  margin-bottom:24px;
+}
+
+/* SUMMARY CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:18px;
+  border:1px solid var(--border);
+}
+
+.card small{color:var(--muted)}
+.card h2{margin:8px 0;font-weight:500}
+.card span{color:var(--accent);font-size:14px}
+
+/* CHARTS */
+.charts-section{
+  margin-top:32px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.chart-card{
+  background:var(--card);
+  padding:20px;
+  border-radius:18px;
+  border:1px solid var(--border);
+}
+
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.pill-group{display:flex;gap:8px}
+
+.pill{
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+}
+
+.pill.active{
+  background:var(--accent);
+  color:#fff;
+}
+
+/* DONUT FIX */
+.donut-wrapper{
+  width:280px;
+  height:280px;
+  margin:0 auto;
+}
+
+/* LEGEND */
+.legend{
+  margin-top:14px;
+  font-size:13px;
+}
+
+.legend div{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  display:inline-block;margin-right:6px;
+}
+
+.green{background:#0b3d2e}
+.light-green{background:#1f7a4f}
+.teal{background:#3daaa4}
+.mint{background:#7fd1ae}
+.gray{background:#999}
+
+.bar-wrapper{height:280px}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo-vertical">
+      <img src="/static/images/new_logo.png">
+      <span>ExpenseTracker</span>
+    </div>
+
+    <div class="menu">
+      <a><i class="fa-solid fa-grid"></i>Dashboard</a>
+      <a><i class="fa-solid fa-chart-line"></i>Budget Planning</a>
+      <a class="active"><i class="fa-solid fa-wallet"></i>Expenses</a>
+      <a><i class="fa-solid fa-piggy-bank"></i>Savings Goals</a>
+      <a><i class="fa-solid fa-file"></i>Reports</a>
+      <a><i class="fa-solid fa-gear"></i>Settings</a>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">Y</div>
+      <div class="profile-name">Yashashri</div>
+    </div>
+  </div>
+
+  <!-- 🔥 DIVIDER -->
+  <div class="vertical-divider"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="header">
+      <div class="header-icons">
+        <i class="fa-solid fa-sun"></i>
+        <i class="fa-regular fa-bell"></i>
+        <i class="fa-regular fa-user"></i>
+      </div>
+    </div>
+
+    <h2 class="greeting">
+      Hello, Good Day! <span style="color:var(--accent)">Yashashri</span>
+    </h2>
+
+    <div class="divider-horizontal"></div>
+
+    <div class="cards">
+      <div class="card"><small>Total Income</small><h2>₹7,800</h2><span>+1.78%</span></div>
+      <div class="card"><small>Total Expenses</small><h2>₹4,200</h2><span>-2.1%</span></div>
+      <div class="card"><small>Total Savings</small><h2>₹3,600</h2><span>+12.4%</span></div>
+      <div class="card"><small>Total Investment</small><h2>₹3,750</h2><span>+66.9%</span></div>
+    </div>
+
+    <div class="charts-section">
+
+      <div class="chart-card">
+        <div class="card-header">
+          <span>Statistic</span>
+          <div class="pill-group">
+            <button class="pill active">Expense</button>
+            <button class="pill">Income</button>
+          </div>
+        </div>
+
+        <div class="donut-wrapper">
+          <canvas id="expenseDonut"></canvas>
+        </div>
+
+        <div class="legend">
+          <div><span><span class="dot green"></span>Housing</span><span>₹1,800</span></div>
+          <div><span><span class="dot light-green"></span>Food</span><span>₹900</span></div>
+          <div><span><span class="dot teal"></span>Education</span><span>₹270</span></div>
+          <div><span><span class="dot mint"></span>Healthcare</span><span>₹360</span></div>
+          <div><span><span class="dot gray"></span>Entertainment</span><span>₹270</span></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="card-header">
+          <span>Income vs Expenses</span>
+        </div>
+        <div class="bar-wrapper">
+          <canvas id="incomeExpenseBar"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+new Chart(expenseDonut,{
+  type:'doughnut',
+  data:{datasets:[{data:[1800,900,270,360,270],
+    backgroundColor:['#0b3d2e','#1f7a4f','#3daaa4','#7fd1ae','#999'],
+    borderWidth:0}]},
+  options:{cutout:'70%',plugins:{legend:{display:false}}}
+});
+
+new Chart(incomeExpenseBar,{
+  type:'bar',
+  data:{
+    labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],
+    datasets:[
+      {label:'Income',data:[4200,3800,4500,5200,4800,5100,5600,5400,5900],
+       backgroundColor:'#0b3d2e',borderRadius:8},
+      {label:'Expenses',data:[3000,3200,3400,3900,4100,3800,3600,3900,3700],
+       backgroundColor:'#7fd1ae',borderRadius:8}
+    ]
+  },
+  options:{
+    maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#aaa'}}},
+    scales:{
+      x:{ticks:{color:'#aaa'},grid:{display:false}},
+      y:{ticks:{color:'#aaa'},grid:{color:'rgba(255,255,255,.05)'}}
+    }
+  }
+});
+</script>
+</body>
+</html>
